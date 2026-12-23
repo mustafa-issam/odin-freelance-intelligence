@@ -1,0 +1,30 @@
+{
+  "_how_to_use": "Keys of the odin_settings data table. No secrets here: API keys live only in n8n Credentials.",
+  "credentials_required": {
+    "googlePalmApi": "Google Gemini (free tier) API key",
+    "telegramApi": "Telegram bot token"
+  },
+  "settings": {
+    "keywords": "automation, n8n, zapier, make.com, ai, chatbot, gpt, data entry, scraping, excel, google sheets, python, script, wordpress, landing page, translation, arabic, content writing, copywriting, transcription, video editing, design, logo, social media, research",
+    "excluded_keywords": "senior staff engineer, principal engineer, director, vp of, head of, security clearance, on-site, onsite only, unpaid, equity only, commission only",
+    "accepted_job_types": "FREELANCE_PROJECT,MICROTASK,CONTEST,CONTRACT",
+    "include_jobs_track_in_report": "false",
+    "currencies": "USD,EUR,GBP,SAR,AED,EGP",
+    "min_budget": "0",
+    "score_threshold": "65",
+    "max_jobs_per_run": "5",
+    "max_items_per_source": "40",
+    "max_job_age_days": "7",
+    "gemini_model": "auto",
+    "gemini_preferred_models": "models/gemini-flash-latest,models/gemini-2.5-flash,models/gemini-flash-lite-latest,models/gemini-2.5-flash-lite",
+    "gemini_delay_ms": "7000",
+    "gemini_max_attempts_per_job": "3",
+    "schedule": "daily 08:00 Africa/Cairo",
+    "report_language": "ar",
+    "proposal_language": "auto",
+    "telegram_chat_id": "<your Telegram chat id>",
+    "top_cards_in_report": "5",
+    "lock_timeout_minutes": "60",
+    "data_retention_days": "90"
+  }
+}

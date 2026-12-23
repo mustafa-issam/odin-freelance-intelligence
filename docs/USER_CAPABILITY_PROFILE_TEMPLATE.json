@@ -1,0 +1,48 @@
+{
+  "_how_to_use": "Fill these values in the odin_profile data table (one row per field) and set confirmed=true. Write only real, verifiable facts. ODIN never invents experience.",
+  "skills_and_services": {
+    "value": "",
+    "example": "n8n automation: intermediate; Arabic-English translation: advanced",
+    "confirmed": false
+  },
+  "tools_used": {
+    "value": "",
+    "example": "n8n, Python, Google Sheets",
+    "confirmed": false
+  },
+  "languages": {
+    "value": "",
+    "example": "Arabic: native; English: professional writing",
+    "confirmed": false
+  },
+  "portfolio_links": {
+    "value": "",
+    "example": "https://... (real links only)",
+    "confirmed": false
+  },
+  "confirmed_experience": {
+    "value": "",
+    "example": "Built 3 n8n workflows for personal use (no client claims unless true)",
+    "confirmed": false
+  },
+  "weekly_hours": {
+    "value": "",
+    "example": "20",
+    "confirmed": false
+  },
+  "accepted_task_types": {
+    "value": "",
+    "example": "automation, data entry, translation",
+    "confirmed": false
+  },
+  "rejected_task_types": {
+    "value": "",
+    "example": "academic assignments, adult content",
+    "confirmed": false
+  },
+  "min_budget_and_currencies": {
+    "value": "",
+    "example": "30 USD minimum; USD/EUR/SAR",
+    "confirmed": false
+  }
+}

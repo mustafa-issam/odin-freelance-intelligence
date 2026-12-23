@@ -1,0 +1,20 @@
+const a = $('Pick Action').first().json;
+const rows = $input.all().map(i => i.json).filter(r => r.run_id).sort((x, y) => String(y.started_at || '').localeCompare(String(x.started_at || '')));
+const L = ['📊 <b>حالة ODIN</b>', ''];
+const ST = { DONE: '✅ خلص', DONE_WITH_WARNINGS: '✅ خلص (فيه تحذيرات)', RUNNING: '⏳ شغال دلوقتي', PARTIAL: '⚠️ خلص جزئيًا', FAILED: '❌ فشل', STALE: '⌛ اتقطع', ABORTED_STALE: '⌛ اتقطع' };
+const TR = { schedule: 'التقرير اليومي', schedule_2h: 'فحص كل ساعتين', telegram: 'من البوت', form: 'من لوحة التحكم', manual: 'يدوي' };
+const RS = { SENT: '✅ اتبعت', PARTIAL: '⚠️ جزء منه اتبعت', FAILED: '❌ فشل', QUIET_NO_ALERT: '🔕 مفيش فرصة تستاهل تنبيه' };
+const fmt = s => s ? new Date(s).toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '—';
+const running = rows.find(r => r.status === 'RUNNING');
+if (running) L.push('⏳ فيه تشغيل شغال دلوقتي (' + running.mode + ') من ' + fmt(running.started_at), '');
+const last = rows.find(r => r.status !== 'RUNNING');
+if (last) {
+  L.push('🕘 <b>آخر تشغيل:</b> ' + fmt(last.started_at) + '  •  ' + (ST[last.status] || last.status));
+  L.push('🧩 النوع: ' + last.mode + (TR[last.trigger] ? '  •  ' + TR[last.trigger] : ''));
+  if (last.sources_checked) L.push('🌐 المصادر: ' + (last.sources_ok || 0) + '/' + last.sources_checked);
+  L.push('📥 جديد: <b>' + (last.new_jobs || 0) + '</b>   🤖 اتحلل: <b>' + (last.analyzed || 0) + '</b>');
+  L.push('⏳ مستنية تحليل: <b>' + (last.queued_left || 0) + '</b>');
+  L.push('📨 التقرير: ' + (RS[last.report_status] || last.report_status || '—'));
+} else L.push('لسه مفيش تشغيل متسجل.');
+L.push('', '🗓 التشغيل التلقائي: تقرير كامل 8:00 الصبح + فحص كل ساعتين من 10ص لـ 10م (بيبعت بس لو فيه فرصة حلوة)');
+return [{ json: { ...a, text: L.map(l => (l ? '‏' + l : l)).join('\n') } }];
